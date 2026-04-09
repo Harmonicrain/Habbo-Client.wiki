@@ -67,10 +67,10 @@ The client uses a **component-based architecture** with dependency injection thr
 
 ### Key Documentation
 
-- **[Architecture Overview](Architecture/Overview)** — High-level system design and subsystem relationships
-- **[Directory Structure](Architecture/Directory-Structure)** — Package organization and file layout
-- **[Application Lifecycle](Architecture/Application-Lifecycle)** — Boot sequence from SWF load to Hotel View
-- **[Component Model](Architecture/Component-Model)** — Dependency injection and component lifecycle
+- **[Architecture Overview](Overview)** — High-level system design and subsystem relationships
+- **[Directory Structure](Directory-Structure)** — Package organization and file layout
+- **[Application Lifecycle](Application-Lifecycle)** — Boot sequence from SWF load to Hotel View
+- **[Component Model](Component-Model)** — Dependency injection and component lifecycle
 
 ---
 
@@ -79,30 +79,30 @@ The client uses a **component-based architecture** with dependency injection thr
 ### Room Engine
 The heart of the Habbo client — renders isometric hotel rooms.
 
-- **[Room Engine Architecture](Core-Systems/Room-Engine/Architecture)** — Overview and components
-- **[Object Lifecycle](Core-Systems/Room-Engine/Object-Lifecycle)** — Create, update, dispose
-- **[Rendering](Core-Systems/Room-Engine/Rendering)** — RoomRenderer and canvases
-- **[Heightmaps](Core-Systems/Room-Engine/Heightmaps)** — Tile geometry and positioning
+- **[Room Engine Architecture](Room-Engine-Architecture)** — Overview and components
+- **[Object Lifecycle](Room-Engine-Object-Lifecycle)** — Create, update, dispose
+- **[Rendering](Room-Engine-Rendering)** — RoomRenderer and canvases
+- **[Heightmaps](Room-Engine-Heightmaps)** — Tile geometry and positioning
 
 ### Avatar System
 Renders user avatars and pets.
 
-- **[Avatar Rendering](Core-Systems/Avatar-System/Rendering)** — AvatarImage and rendering pipeline
-- **[Figure Data](Core-Systems/Avatar-System/Figure-Data)** — Figure strings and parsing
-- **[Actions and Animations](Core-Systems/Avatar-System/Actions)** — Animations, postures, gestures
-- **[Caching System](Core-Systems/Avatar-System/Caching)** — Cache hierarchy and management
+- **[Avatar Rendering](Avatar-System-Rendering)** — AvatarImage and rendering pipeline
+- **[Figure Data](Avatar-System-Figure-Data)** — Figure strings and parsing
+- **[Actions and Animations](Avatar-System-Actions)** — Animations, postures, gestures
+- **[Caching System](Avatar-System-Caching)** — Cache hierarchy and management
 
 ### Furniture System
 Manages room furniture and interactions.
 
-- **[Furniture Architecture](Core-Systems/Furniture-System/Architecture)** — Furniture logic and visualization
-- **[Interactions](Core-Systems/Furniture-System/Interactions)** — Click, use, state changes
-- **[Furniture Types](Core-Systems/Furniture-System/Types)** — Specialized furniture types
+- **[Furniture Architecture](Furniture-System-Architecture)** — Furniture logic and visualization
+- **[Interactions](Furniture-System-Interactions)** — Click, use, state changes
+- **[Furniture Types](Furniture-System-Types)** — Specialized furniture types
 
 ### Networking
 Client-server communication.
 
-- **[Networking Overview](Core-Systems/Networking)** — Connection management, socket handling
+- **[Networking Overview](Networking)** — Connection management, socket handling
 
 ---
 
@@ -111,10 +111,10 @@ Client-server communication.
 ### Window Manager
 Multi-layer architecture for all windows and dialogs.
 
-- **[Window Manager](UI-Framework/Window-Manager)** — Window hierarchy and management
-- **[Widget System](UI-Framework/Widget-System)** — Room widgets and UI widgets
-- **[Event Handling](UI-Framework/Event-Handling)** — Mouse and keyboard events
-- **[Theming](UI-Framework/Skinning-Theming)** — Themes and XML layouts
+- **[Window Manager](Window-Manager)** — Window hierarchy and management
+- **[Widget System](Widget-System)** — Room widgets and UI widgets
+- **[Event Handling](Event-Handling)** — Mouse and keyboard events
+- **[Theming](Skinning-Theming)** — Themes and XML layouts
 
 ---
 
@@ -123,10 +123,10 @@ Multi-layer architecture for all windows and dialogs.
 ### Wire Format
 Binary protocol used over TCP.
 
-- **[Wire Format](Protocol/Wire-Format)** — EvaWireFormat binary framing
-- **[Message Pattern](Protocol/Message-Pattern)** — Message structure and headers
-- **[Encryption](Protocol/Encryption)** — RC4 and Diffie-Hellman
-- **[Packet Reference](Protocol/Packet-Reference)** — Packet IDs and mappings
+- **[Wire Format](Wire-Format)** — EvaWireFormat binary framing
+- **[Message Pattern](Message-Pattern)** — Message structure and headers
+- **[Encryption](Encryption)** — RC4 and Diffie-Hellman
+- **[Packet Reference](Packet-Reference)** — Packet IDs and mappings
 
 ---
 
@@ -134,19 +134,19 @@ Binary protocol used over TCP.
 
 | Feature | Description |
 |---------|-------------|
-| **[Inventory](Features/Inventory)** | Furniture inventory management |
-| **[Catalog](Features/Catalog)** | Shop system |
-| **[Navigator](Features/Navigator)** | Room browser |
-| **[Messenger](Features/Messenger)** | Chat and messaging |
-| **[Quests](Features/Quests)** | Achievements and quests |
-| **[Groups](Features/Groups)** | Guild system |
+| **[Inventory](Inventory)** | Furniture inventory management |
+| **[Catalog](Catalog)** | Shop system |
+| **[Navigator](Navigator)** | Room browser |
+| **[Messenger](Messenger)** | Chat and messaging |
+| **[Quests](Quests)** | Achievements and quests |
+| **[Groups](Groups)** | Guild system |
 
 ---
 
 ## Asset Pipeline
 
-- **[Asset Libraries](Asset-Pipeline/Asset-Libraries)** — Loading and management
-- **[Figure System](Asset-Pipeline/Figure-System)** — Asset resolution
+- **[Asset Libraries](Asset-Libraries)** — Loading and management
+- **[Figure System](Figure-System)** — Asset resolution
 
 ---
 
@@ -154,17 +154,17 @@ Binary protocol used over TCP.
 
 Understanding how data moves through the system:
 
-- **[Client-Server Communication](Data-Flows/Client-Server-Communication)** — Packet flow
-- **[Room Interactions](Data-Flows/Room-Interactions)** — Room enter/leave flow
-- **[Furniture Interactions](Data-Flows/Furniture-Interactions)** — Furniture click/use flow
-- **[Avatar Rendering Flow](Data-Flows/Avatar-Rendering-Flow)** — Figure to render pipeline
+- **[Client-Server Communication](Client-Server-Communication)** — Packet flow
+- **[Room Interactions](Room-Interactions)** — Room enter/leave flow
+- **[Furniture Interactions](Furniture-Interactions)** — Furniture click/use flow
+- **[Avatar Rendering Flow](Avatar-Rendering-Flow)** — Figure to render pipeline
 
 ---
 
 ## Development
 
-- **[Coding Conventions](Development/Coding-Conventions)** — Code style and patterns
-- **[Troubleshooting](Development/Troubleshooting)** — Common issues and solutions
+- **[Coding Conventions](Coding-Conventions)** — Code style and patterns
+- **[Troubleshooting](Troubleshooting)** — Common issues and solutions
 
 ---
 
