@@ -342,5 +342,5 @@ When average frame time exceeds 60ms:
 
 ## Next Steps
 
-- [Room Heightmaps](Core-Systems/Room-Engine/Heightmaps) - Tile geometry
-- [Avatar Rendering](Core-Systems/Avatar-System/Rendering) - Avatar visualization
+- [Room Heightmaps](Heightmaps) - Tile geometry
+- [Avatar Rendering](Avatar-Rendering) - Avatar visualization

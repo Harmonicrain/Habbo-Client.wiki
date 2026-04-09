@@ -308,4 +308,4 @@ model.setString(FURNITURE_ITEMDATA, k.data)
 
 ## Next Steps
 
-- [Furniture Types](Core-Systems/Furniture-System/Types) - Specialized furniture categories
+- [Furniture Types](Furniture-Types) - Specialized furniture categories

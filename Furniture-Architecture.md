@@ -232,5 +232,5 @@ Used when placing furniture:
 
 ## Next Steps
 
-- [Furniture Interactions](Core-Systems/Furniture-System/Interactions) - Click/use handling
-- [Furniture Types](Core-Systems/Furniture-System/Types) - Specialized furniture types
+- [Furniture Interactions](Furniture-Interactions) - Click/use handling
+- [Furniture Types](Furniture-Types) - Specialized furniture types

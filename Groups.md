@@ -180,7 +180,7 @@ See [Protocol/Packet Reference](Packet-Reference) for full IDs. Key packets:
 
 - [Features/Messenger](Messenger) — group forums are embedded in the friend bar; group chat is initiated from the group context.
 - [Features/Inventory/Badges](Inventory#badges) — group badges are rendered using the same `IBadgeImageWidget` infrastructure as user badges; `UserBadgesEvent` includes group badges.
-- [Core-Systems/Furniture-System/Architecture](Core-Systems/Furniture-System/Architecture) — guild base furniture uses `FurnitureGuildCustomizedLogic` for badge/color rendering; context menu integration via `GuildFurnitureContextMenuView`.
+- [Furniture Architecture](Furniture-Architecture) — guild base furniture uses `FurnitureGuildCustomizedLogic` for badge/color rendering; context menu integration via `GuildFurnitureContextMenuView`.
 - [Protocol/Packet Reference](Packet-Reference) — complete guild and forum packet ID list.
 
 ## Key Files

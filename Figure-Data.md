@@ -316,5 +316,5 @@ public function update(k:String, _arg_2:int = 0, _arg_3:int = 4):void
 
 ## Next Steps
 
-- [Avatar Actions](Core-Systems/Avatar-System/Actions) - Action definitions and animations
-- [Avatar Caching](Core-Systems/Avatar-System/Caching) - Cache implementation
+- [Avatar Actions](Avatar-Actions) - Action definitions and animations
+- [Avatar Caching](Avatar-Caching) - Cache implementation

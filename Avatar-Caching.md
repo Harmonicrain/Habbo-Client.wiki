@@ -251,4 +251,4 @@ if (action.isAnimated) {
 
 ## Next Steps
 
-- [Furniture Architecture](Core-Systems/Furniture-System/Architecture) - Furniture system
+- [Furniture Architecture](Furniture-Architecture) - Furniture system

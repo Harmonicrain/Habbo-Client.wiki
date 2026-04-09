@@ -287,5 +287,5 @@ var image:BitmapData = getImage(AvatarSetType.FULL, false, 1.0);
 
 ## Next Steps
 
-- [Avatar Caching](Core-Systems/Avatar-System/Caching) - Image cache implementation
-- [Furniture Architecture](Core-Systems/Furniture-System/Architecture) - Furniture system
+- [Avatar Caching](Avatar-Caching) - Image cache implementation
+- [Furniture Architecture](Furniture-Architecture) - Furniture system

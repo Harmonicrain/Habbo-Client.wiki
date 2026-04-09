@@ -500,5 +500,5 @@ public interface IInventoryModel
 - [Encryption & Handshake](Encryption) — crypto primitives and handshake sequence
 - [Wire Format](Wire-Format) — message framing before/after encryption
 - [Message Pattern](Message-Pattern) — composer/parser details and IMessageConfiguration
-- [Component Lifecycle](./Application-Lifecycle) — startup sequence and boot order
+- [Component Lifecycle](Application-Lifecycle) — startup sequence and boot order
 - [UI Framework/Skinning-Theming](Skinning-Theming) — window system and XML layouts

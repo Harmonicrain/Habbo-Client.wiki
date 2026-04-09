@@ -371,6 +371,6 @@ AvatarImageCache (per AvatarImage instance)
 
 ## Next Steps
 
-- [Avatar Figure Data](Core-Systems/Avatar-System/Figure-Data) - Detailed figure parsing
-- [Avatar Actions](Core-Systems/Avatar-System/Actions) - Animation system
-- [Avatar Caching](Core-Systems/Avatar-System/Caching) - Cache implementation
+- [Avatar Figure Data](Figure-Data) - Detailed figure parsing
+- [Avatar Actions](Avatar-Actions) - Animation system
+- [Avatar Caching](Avatar-Caching) - Cache implementation

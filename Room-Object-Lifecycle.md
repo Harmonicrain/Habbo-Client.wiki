@@ -377,5 +377,5 @@ public function dispose():void
 
 ## Next Steps
 
-- [Room Rendering](Core-Systems/Room-Engine/Rendering) - Render pipeline
-- [Furniture System Architecture](Core-Systems/Furniture-System/Architecture) - Furniture logic
+- [Room Rendering](Room-Engine-Rendering) - Render pipeline
+- [Furniture System Architecture](Furniture-Architecture) - Furniture logic

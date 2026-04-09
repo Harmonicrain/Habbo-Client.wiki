@@ -344,6 +344,6 @@ public function getObjectHeightForLocation(k:int, _arg_2:int):Number
 
 ## Next Steps
 
-- [Room Object Lifecycle](Core-Systems/Room-Engine/Object-Lifecycle) - Object creation, updates, disposal
-- [Room Rendering](Core-Systems/Room-Engine/Rendering) - Render pipeline details
-- [Room Heightmaps](Core-Systems/Room-Engine/Heightmaps) - Tile geometry
+- [Room Object Lifecycle](Room-Object-Lifecycle) - Object creation, updates, disposal
+- [Room Rendering](Room-Engine-Rendering) - Render pipeline details
+- [Room Heightmaps](Heightmaps) - Tile geometry

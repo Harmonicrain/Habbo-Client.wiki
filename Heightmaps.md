@@ -293,5 +293,5 @@ W   │   +-----+   │  E
 
 ## Next Steps
 
-- [Avatar Rendering](Core-Systems/Avatar-System/Rendering) - Avatar visualization
-- [Furniture Architecture](Core-Systems/Furniture-System/Architecture) - Furniture system
+- [Avatar Rendering](Avatar-Rendering) - Avatar visualization
+- [Furniture Architecture](Furniture-Architecture) - Furniture system
