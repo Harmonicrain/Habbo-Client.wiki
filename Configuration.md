@@ -140,10 +140,22 @@ Can override any value from Stage 3.
 |-----|-------------|
 | `image.library.url` | Main image library |
 | `image.library.playlist.url` | Playlist images |
+| `image.library.catalogue.url` | Catalogue images |
 | `navigator.thumbnail.url_base` | Room thumbnails |
 | `group.badge.url` | Group badges |
 | `flash.dynamic.download.url` | Dynamic furniture |
+| `flash.dynamic.download.name.template` | Furniture asset name template |
+| `flash.dynamic.icon.download.name.template` | Icon name template |
 | `pet.dynamic.download.url` | Pet assets |
+| `pet.dynamic.download.name.template` | Pet asset template |
+| `site.url` | Site base URL |
+| `habbopages.url` | Habbo pages URL |
+| `stories.image_url_base` | Stories/images base URL |
+| `stories.upload_image.url` | Image upload URL |
+| `stories.report.selfie.enabled` | Selfie reporting enabled |
+| `extra_data_service_url` | Extra data service |
+| `furnidata.load.url` | Furniture data URL |
+| `productdata.load.url` | Product data URL |
 
 ### Feature Flags
 
@@ -160,6 +172,75 @@ Can override any value from Stage 3.
 | `infostand.report.show` | - | Show report button |
 | `handitem.give.enabled` | - | Hand item sharing |
 | `relationship.status.enabled` | - | Relationship status |
+| `has.identity` | - | Has identity system |
+| `camera.effects.enabled` | - | Camera effects |
+| `nux.chat.reminder.shown` | - | NUX chat reminder shown |
+| `roomenterad.habblet.enabled` | - | Room entry ads enabled |
+| `bundle.dynamic.discounts.enabled` | - | Bundle discounts |
+| `catalog.multiple.purchase.enabled` | - | Multiple catalog purchases |
+| `catalog.drag_and_drop` | - | Drag furniture to room |
+
+### Builders Club
+
+| Key | Description |
+|-----|-------------|
+| `builders_club.try_page` | Try BC page ID |
+| `builders.club.enabled` | BC enabled |
+
+### Camera/Photo
+
+| Key | Description |
+|-----|-------------|
+| `camera.launch.ui.position` | Camera UI position |
+| `camera.uploadlink` | Photo upload link |
+| `camera.available.effects` | Available camera effects |
+
+### User/Profile
+
+| Key | Description |
+|-----|-------------|
+| `user.hash` | User hash |
+| `link.format.userpage` | User page URL format |
+| `link.format.safetylock_unlock` | Safety lock unlock URL |
+
+### Quests/Seasonal
+
+| Key | Description |
+|-----|-------------|
+| `seasonalQuestCalendar.campaignPrefix` | Campaign prefix |
+| `seasonalQuestCalendar.maximum.entities` | Max entities |
+| `seasonalQuestCalendar.currency` | Calendar currency |
+| `questing.defaultCampaign` | Default quest campaign |
+| `competition.{goalCode}.catalogPage` | Competition catalog page |
+
+### Performance/Tracking
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `performancetest.distribution.deviancelimit.percent` | 10 | Deviance limit |
+| `gpu.ignored_furni` | - | GPU ignored furniture |
+| `pet.configuration` | - | Pet configuration |
+
+### Web Integration
+
+| Key | Description |
+|-----|-------------|
+| `web.shop.relativeUrl` | Shop relative URL |
+| `web.shop.subscription.relativeUrl` | Subscription shop URL |
+| `email.verification.url` | Email verification URL |
+| `mysterybox.faq.url` | Mystery box FAQ URL |
+| `niko.trophy.appstore.image` | Niko trophy image |
+| `niko.appstore.link.url` | Niko app store link |
+| `link.format.bots.help` | Bots help link |
+
+### Other Settings
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `navigator.default_tab` | - | Default navigator tab |
+| `disabled.custom.chat.styles` | - | Disabled chat styles |
+| `respect.talent.show.min.audience` | - | Respect talent audience |
+| `catalog.gift_wrapping_new.gift_card` | - | Gift card setting |
 
 ### Configuration with Defaults
 
