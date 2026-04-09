@@ -42,6 +42,30 @@ src/com/sulake/habbo/window/utils/floorplaneditor/
 └── BCFloorPlanEditor.as
 ```
 
+### Utilities
+```
+src/com/sulake/habbo/utils/
+└── _Str_6093.as   # BC furniture ID detection
+```
+
+## Furniture ID Range
+
+BC furniture uses a specific ID range to distinguish from regular furniture:
+
+```actionscript
+// In com.sulake.habbo.utils._Str_6093
+private static const _Str_17480:int = 0x7FFF0000;
+
+public static function _Str_7070(k:int):Boolean
+{
+    return k >= 0x7FFF0000;
+}
+```
+
+**BC Furniture IDs:** `>= 0x7FFF0000` (2147418112)
+
+This range is used to identify furniture placed via Builders Club versus regular owned furniture.
+
 ## How It Works
 
 ### Subscription Status
