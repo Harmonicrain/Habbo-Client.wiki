@@ -39,6 +39,12 @@
 - [[Widget System|Widget-System]]
 - [[Event Handling|Event-Handling]]
 - [[Skinning and Theming|Skinning-Theming]]
+- [[Toolbar]]
+- [[Notifications]]
+- [[Free Flow Chat|Free-Flow-Chat]]
+- [[Avatar Editor|Avatar-Editor]]
+- [[Friend Bar|Friend-Bar]]
+- [[Friend List|Friend-List]]
 
 ---
 
@@ -49,6 +55,10 @@
 - [[Messenger]]
 - [[Quests]]
 - [[Groups]]
+- [[Habbo Club|Habbo-Club]]
+- [[Builders Club|Builders-Club]]
+- [[Configuration]]
+- [[Session Data|Session-Data]]
 
 ---
 
