@@ -436,6 +436,6 @@ NOT_CONNECTED → CONNECTING → CONNECTED
 
 ## Next Steps
 
-- [Room Engine Architecture](Core-Systems/Room-Engine/Architecture) - Room system
-- [Data Flows - Client-Server](Data-Flows/Client-Server-Communication) - Packet flow diagram
-- [Directory Structure](Architecture/Directory-Structure) - Package organization
+- [Room Engine Architecture](Room-Engine-Architecture) - Room system
+- [Data Flows - Client-Server](Client-Server-Communication) - Packet flow diagram
+- [Directory Structure](Directory-Structure) - Package organization

@@ -207,6 +207,6 @@ Each session type has dedicated event handling and state management.
 
 ## Next Steps
 
-- [Application Lifecycle](Architecture/Application-Lifecycle) - Detailed boot sequence
-- [Component Model](Architecture/Component-Model) - Sulake framework details
-- [Networking](Core-Systems/Networking) - Protocol and encryption
+- [Application Lifecycle](Application-Lifecycle) - Detailed boot sequence
+- [Component Model](Component-Model) - Sulake framework details
+- [Networking](Networking) - Protocol and encryption

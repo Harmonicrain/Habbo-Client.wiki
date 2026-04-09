@@ -396,6 +396,6 @@ this._core.prepareComponent(MySystemBootstrap);
 
 ## Next Steps
 
-- [Directory Structure](Architecture/Directory-Structure) - Package organization
-- [Networking](Core-Systems/Networking) - Connection management
-- [Room Engine Architecture](Core-Systems/Room-Engine/Architecture) - Room system
+- [Directory Structure](Directory-Structure) - Package organization
+- [Networking](Networking) - Connection management
+- [Room Engine Architecture](Room-Engine-Architecture) - Room system

@@ -310,6 +310,6 @@ public function update(k:uint):void
 
 ## Next Steps
 
-- [Widget System](UI-Framework/Widget-System) - Room and UI widgets
-- [Event Handling](UI-Framework/Event-Handling) - Mouse and keyboard events
-- [Theming](UI-Framework/Skinning-Theming) - UI theming and skins
+- [Widget System](Widget-System) - Room and UI widgets
+- [Event Handling](Event-Handling) - Mouse and keyboard events
+- [Theming](Skinning-Theming) - UI theming and skins

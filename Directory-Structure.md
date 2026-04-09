@@ -273,6 +273,6 @@ com/sulake/habbo/ui/
 
 ## Next Steps
 
-- [Application Lifecycle](Architecture/Application-Lifecycle) - Boot sequence
-- [Component Model](Architecture/Component-Model) - Framework details
-- [Networking](Core-Systems/Networking) - Protocol and encryption
+- [Application Lifecycle](Application-Lifecycle) - Boot sequence
+- [Component Model](Component-Model) - Framework details
+- [Networking](Networking) - Protocol and encryption

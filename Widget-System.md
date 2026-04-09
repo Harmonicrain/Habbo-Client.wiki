@@ -337,5 +337,5 @@ public class WidgetClasses
 
 ## Next Steps
 
-- [Event Handling](UI-Framework/Event-Handling) - Mouse/keyboard events
-- [Theming](UI-Framework/Skinning-Theming) - UI theming
+- [Event Handling](Event-Handling) - Mouse/keyboard events
+- [Theming](Skinning-Theming) - UI theming

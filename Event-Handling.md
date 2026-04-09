@@ -337,4 +337,4 @@ button.removeEventListener(WindowMouseEvent.CLICK, onButtonClick);
 
 ## Next Steps
 
-- [Theming](UI-Framework/Skinning-Theming) - UI theming and skins
+- [Theming](Skinning-Theming) - UI theming and skins

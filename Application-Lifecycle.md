@@ -330,6 +330,6 @@ private function onExitFrame(k:Event=null):void
 
 ## Next Steps
 
-- [Component Model](Architecture/Component-Model) - Sulake framework details
-- [Directory Structure](Architecture/Directory-Structure) - Package organization
-- [Networking](Core-Systems/Networking) - Connection to server
+- [Component Model](Component-Model) - Sulake framework details
+- [Directory Structure](Directory-Structure) - Package organization
+- [Networking](Networking) - Connection to server
