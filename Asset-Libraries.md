@@ -11,7 +11,7 @@ The asset pipeline is the Habbo client's resource management system for loading,
 | `AssetLibraryCollection`         | `src/com/sulake/core/assets/AssetLibraryCollection.as`           | Aggregates multiple `AssetLibrary` instances under a single `IAssetLibrary` facade      |
 | `AssetLibrary`                   | `src/com/sulake/core/assets/AssetLibrary.as`                     | Single library container — manages loading, manifest parsing, and asset instantiation   |
 
-`HabboAssetManager` is instantiated early in the boot sequence (see [Application-Lifecycle](../Core-Systems/Application-Lifecycle)) and exposes a singleton-like interface for the rest of the client:
+`HabboAssetManager` is instantiated early in the boot sequence (see [Application-Lifecycle](Application-Lifecycle)) and exposes a singleton-like interface for the rest of the client:
 
 ```actionscript
 public class HabboAssetManager implements IAssetManager
@@ -257,15 +257,15 @@ This data is exposed via static getters and can be used to implement custom memo
 
 ## Cross-References
 
-- **[Figure System](../Avatar/Figure-System)** — The avatar rendering system relies on `AvatarAssetDownloadManager` to fetch figure assets (clothing, hair, accessories) from the CDN. Assets are cached in the global `AssetLibraryCollection` and retrieved by hash identifiers.
+- **[Figure System](Figure-System)** — The avatar rendering system relies on `AvatarAssetDownloadManager` to fetch figure assets (clothing, hair, accessories) from the CDN. Assets are cached in the global `AssetLibraryCollection` and retrieved by hash identifiers.
 
 - **[Furniture System Architecture](Furniture-Architecture)** — Furniture visualizers load icon assets (PNG) and display assets (SWF) through the asset pipeline. The furniture manifest maps type IDs to asset names, which are resolved via `IAssetLibrary.getAssetByName()`.
 
 - **[UI-Framework/Skinning-Theming](Skinning-Theming)** — UI themes are distributed as XML manifests plus embedded SWF libraries. The asset pipeline loads these as `AssetLibrary` instances; the window manager retrieves skin assets by name.
 
-- **[Room Object Visualization](../Room/Object-Visualization)** — Room object visualizers (`GraphicAssetCollection`) maintain their own asset libraries for tile textures, wall layers, and animation frames. These libraries are loaded on-demand when entering a room.
+- **Room Object Visualization** — Room object visualizers (`GraphicAssetCollection`) maintain their own asset libraries for tile textures, wall layers, and animation frames. These libraries are loaded on-demand when entering a room.
 
-- **[Sound System](../Core-Systems/Sound-System)** — Sound effects and background music are loaded as `SoundAsset` instances. The sound manager subscribes to `AssetLibrary.ASSET_LIBRARY_LOADED` to know when a library's audio assets are ready for playback.
+- **Sound System** — Sound effects and background music are loaded as `SoundAsset` instances. The sound manager subscribes to `AssetLibrary.ASSET_LIBRARY_LOADED` to know when a library's audio assets are ready for playback.
 
 ## Asset Flow Diagram
 
@@ -289,7 +289,7 @@ This data is exposed via static getters and can be used to implement custom memo
 
 ## See Also
 
-- [Application-Lifecycle](../Core-Systems/Application-Lifecycle) — boot order and component initialization
-- [Avatar/Figure-System](../Avatar/Figure-System) — figure asset download and caching
+- [Application-Lifecycle](Application-Lifecycle) — boot order and component initialization
+- [Avatar/Figure-System](Figure-System) — figure asset download and caching
 - [Furniture-System/Architecture](Furniture-Architecture) — furni asset resolution
 - [UI-Framework/Skinning-Theming](Skinning-Theming) — theme loading via asset libraries
