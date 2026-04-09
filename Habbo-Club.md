@@ -19,10 +19,18 @@ src/com/sulake/habbo/catalog/club/
 ├── ClubGiftConfirmationDialog.as   # Gift confirmation
 ├── ClubExtendController.as        # Membership extension
 ├── ClubExtendConfirmationDialog.as
-├── ClubBuyOfferData.as             # Purchase data
-├── ClubBuyDialog.as                # Purchase dialog
+├── ClubBuyOfferData.as            # Purchase data
+├── ClubBuyDialog.as               # Purchase dialog
 ├── ClubBuyConfirmationDialog.as
-└── ClubBenefitsDialog.as           # Benefits window
+└── ClubBenefitsDialog.as          # Benefits window
+```
+
+### Catalog Purse (Currency)
+```
+src/com/sulake/habbo/catalog/purse/
+├── Purse.as                       # Main purse (credits, activity points)
+├── ActivityPointTypeEnum.as       # Currency type constants
+└── PurseEvent.as                 # Purse change events
 ```
 
 ### Inventory Club Events
@@ -31,10 +39,10 @@ src/com/sulake/habbo/inventory/events/
 └── HabboInventoryHabboClubEvent.as
 ```
 
-### Inventory Purse
+### Inventory Purse (Club Days)
 ```
 src/com/sulake/habbo/inventory/purse/
-└── Purse.as                       # Currency & club days
+└── Purse.as                       # Club days, VIP status
 ```
 
 ### Toolbar Extensions
@@ -67,6 +75,103 @@ From `HabboInventory`:
 | `clubDays == 0 && clubPeriods == 0` | NO_CLUB (0) |
 | `has club days but not VIP` | CLUB (1) |
 | `isVIP == true` | VIP (2) |
+
+## Purse System (Catalog)
+
+The catalog purse manages currencies and club subscription data.
+
+### Purse Class (Catalog)
+
+**File:** `src/com/sulake/habbo/catalog/purse/Purse.as`
+
+```actionscript
+// Currency
+credits:int                        // Primary currency
+
+// Activity Points (Dictionary: type -> amount)
+activityPoints:Dictionary           
+getActivityPointsForType(type:int):int
+
+// Club
+clubDays:int              // Days remaining
+clubPeriods:int          // Complete months
+pastClubDays:int         // Past club days (for gifts)
+pastVipDays:int         // Past VIP days (for gifts)
+isVIP:Boolean           // VIP status
+hasClubLeft:Boolean     // Has club remaining
+
+// Expiration
+isExpiring:Boolean      // Club expiring soon
+minutesUntilExpiration:int
+minutesSinceLastModified:int
+```
+
+### ActivityPointTypeEnum
+
+```actionscript
+// Currency Types
+DUCKET = 0                  // Default activity points
+SUBSCRIPTION_GIFT_POINTS = 3
+LOYALTY = 5                // Diamonds/Loyalty points
+SEASONAL_1 = 101           // Seasonal currency 1
+SEASONAL_2 = 102           // Seasonal currency 2
+SEASONAL_3 = 103           // Seasonal currency 3
+SEASONAL_4 = 104           // Seasonal currency 4
+SEASONAL_5 = 105           // Seasonal currency 5
+
+// No-op (hidden)
+NO_OP_1 = 1
+NO_OP_2 = 2
+NO_OP_4 = 4
+```
+
+### Icon Style Mapping
+
+```actionscript
+// getIconStyleFor(type, config, isBig)
+// Returns icon style ID for currency display
+
+DUCKET:         32 (big), 33 (small)
+LOYALTY:        41/42 (big/small) if diamonds.enabled
+                 53/54 (big/small) if !diamonds.enabled
+SEASONAL:       Looked up from config: "currencyiconstyle.big.101"
+-1 (credits):   34 (big), 35 (small)
+```
+
+### Is Visible Check
+
+```actionscript
+ActivityPointTypeEnum.isVisible(type:int):Boolean
+// Returns false for NO_OP_1, NO_OP_2, NO_OP_4
+// Returns true for all other types
+```
+
+## Purse System (Inventory)
+
+The inventory purse tracks club subscription status separately.
+
+### Purse Class (Inventory)
+
+**File:** `src/com/sulake/habbo/inventory/purse/Purse.as`
+
+```actionscript
+// Club Status
+clubDays:int                    // Days remaining
+clubPeriods:int               // Complete months
+clubPastPeriods:int            // For gift calculation
+clubHasEverBeenMember:Boolean // Has ever been a member
+isVIP:Boolean                 // VIP status
+isExpiring:Boolean           // Club expiring
+citizenshipVipIsExpiring:Boolean // VIP expiring
+
+// Expiration Tracking
+minutesUntilExpiration:int
+minutesSinceLastModified:int
+lastUpdated:int               // Timestamp
+
+// Computed
+// minutesUntilExpiration = max(0, minutesUntilExpiration - (now - lastUpdated) / minute)
+```
 
 ## Club Benefits
 
@@ -134,13 +239,18 @@ Shows the "vip_benefits" window with:
 ### Message IDs
 
 **Incoming:**
-- 2405: `HabboClubOffersMessageEvent`
-- 3964: `HabboClubExtendOfferMessageEvent`
-- 2616: `ScrSendUserInfoMessageParser` (subscription data)
+| ID | Event | Description |
+|----|-------|-------------|
+| 2405 | `HabboClubOffersMessageEvent` | Available club offers |
+| 3964 | `HabboClubExtendOfferMessageEvent` | Extension offers |
+| 2616 | `ScrSendUserInfoMessageParser` | Subscription data |
 
 **Outgoing:**
-- 2404: `GetHabboClubOffersMessageComposer`
-- 2462: `GetHabboClubExtendOfferMessageComposer`
+| ID | Composer | Description |
+|----|----------|-------------|
+| 2404 | `GetHabboClubOffersMessageComposer` | Request offers |
+| 2462 | `GetHabboClubExtendOfferMessageComposer` | Request extension |
+| ??? | `ExtendClubMembershipComposer` | Extend subscription |
 
 ### Extend/Upgrade Flow
 
@@ -198,26 +308,6 @@ Gifts available based on:
    ClubGiftReceivedEvent
 ```
 
-## Purse System
-
-### Purse (Inventory)
-
-**File:** `src/com/sulake/habbo/inventory/purse/Purse.as`
-
-**Properties:**
-```actionscript
-clubDays:int           // Days remaining
-clubPeriods:int        // Complete months
-clubPastPeriods:int    // For gift calculation
-isVIP:Boolean         // VIP status
-hasClubLeft:Boolean   // Has ever had club
-```
-
-**Derived Values:**
-```actionscript
-hasClubLeft = (clubDays > 0) || (clubPeriods > 0)
-```
-
 ## Events
 
 ### HabboInventoryHabboClubEvent
@@ -225,6 +315,28 @@ hasClubLeft = (clubDays > 0) || (clubPeriods > 0)
 **Event Constant:**
 ```actionscript
 HIHCE_HABBO_CLUB_CHANGED  // "HIHCE_HABBO_CLUB_CHANGED"
+```
+
+**Constructor:**
+```actionscript
+new HabboInventoryHabboClubEvent(
+    isExpiring:Boolean = false,
+    vipIsExpiring:Boolean = false
+)
+```
+
+### PurseEvent (Catalog)
+
+Fired when currency/points change:
+
+```actionscript
+new PurseEvent(
+    type:String,           // Event type
+    balance:int,           // New balance
+    activityPointType:int, // Type of activity points
+    isCredits:Boolean = false,
+    isActivityPoints:Boolean = false
+)
 ```
 
 ### Event Flow
@@ -316,4 +428,65 @@ if (_local_7.isHcOnly && sessionData.clubLevel >= CLUB) {
 ```actionscript
 // In RoomCreateViewCtrl.as
 _layouts.push(new RoomLayout(VIP, 104, "vip_room"));  // VIP-only layout
+```
+
+## Catalog Type Check
+
+```actionscript
+// In various catalog widgets
+catalog.catalogType == CatalogType.BUILDER  // Builders Club
+// (Habbo Club uses default CatalogType.NORMAL)
+```
+
+## Getting Purse from Catalog
+
+```actionscript
+// Get catalog purse
+var purse:IPurse = habboCatalog.getPurse();
+
+// Check credits
+purse.credits
+
+// Check activity points (e.g., duckets)
+purse.getActivityPointsForType(ActivityPointTypeEnum.DUCKET)
+
+// Check club status
+purse.clubDays
+purse.clubPeriods
+purse.isVIP
+purse.hasClubLeft
+```
+
+## Configuration Keys
+
+```actionscript
+// Club-related
+club.membership.extend.vip.promotion.enabled  // VIP promo
+
+// Currency
+diamonds.enabled  // Show diamonds vs loyalty
+
+// Other
+// (See Configuration.md for full list)
+```
+
+## Integration Summary
+
+```
+Habbo Club System
+    ├── SessionDataManager (clubLevel)
+    ├── HabboInventory (club days)
+    │   └── Purse (inventory) - clubDays, VIP status
+    ├── HabboCatalog
+    │   └── Purse (catalog) - credits, activity points
+    │       └── ActivityPointTypeEnum
+    ├── ClubBuyDialog
+    ├── ClubGiftWidget
+    ├── ClubOfferHandler
+    ├── Toolbar
+    │   └── PurseClubArea
+    └── Widgets
+        ├── MeMenuWidget
+        ├── ChatInputWidget
+        └── AvatarInfoWidget
 ```
