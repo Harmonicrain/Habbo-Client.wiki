@@ -29,7 +29,7 @@ Welcome to the comprehensive documentation for the Habbo client codebase. This w
 - [Furniture Types](Core-Systems/Furniture-System/Types) - Specialized furniture types
 
 #### Networking
-- [Networking](Core-Systems/Networking) - Connection management, socket handling
+- [Networking](Networking) - Connection management, socket handling
 
 ### UI Framework
 - [Window Manager](UI-Framework/Window-Manager) - Window hierarchy and management
