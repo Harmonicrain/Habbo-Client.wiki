@@ -11,7 +11,7 @@ The quest engine covers two loosely-coupled reward systems: **quests** (finite, 
 | `AchievementController`         | `src/com/sulake/habbo/quest/AchievementController.as`         | Achievement categories, progress, badge list                 |
 | `AchievementsResolutionController` | `src/com/sulake/habbo/quest/AchievementsResolutionController.as` | Pop-up dialogs when an achievement is earned or progressed |
 
-Registered by `HabboMain` as `HabboQuestEngineCom` (component #30; see [Application Lifecycle](../Architecture/Application-Lifecycle.md)).
+Registered by `HabboMain` as `HabboQuestEngineCom` (component #30; see [Application Lifecycle](../Architecture/Application-Lifecycle)).
 
 ## Quests
 
@@ -101,7 +101,7 @@ These are defined as obfuscated constants in `AchievementController.as`.
 
 ## Relevant Packets
 
-See the [Packet Reference](../Protocol/Packet-Reference.md) for the complete list under `quest/`, `inventory/achievements/`, and related categories.
+See the [Packet Reference](../Protocol/Packet-Reference) for the complete list under `quest/`, `inventory/achievements/`, and related categories.
 
 **Incoming — quests:**
 - `QuestsMessageEvent`
@@ -149,7 +149,7 @@ See the [Packet Reference](../Protocol/Packet-Reference.md) for the complete lis
 
 ## Cross-references
 
-- [Features/Catalog](Catalog.md) — community-goal prizes are delivered through a dedicated catalog page
-- [Features/Inventory](Inventory.md) — achievement badges end up in the badges inventory
-- [Architecture/Application Lifecycle](../Architecture/Application-Lifecycle.md) — where the quest engine is registered at boot
-- [Protocol/Packet Reference — quest](../Protocol/Packet-Reference.md) — complete quest / achievement ID tables
+- [Features/Catalog](Catalog) — community-goal prizes are delivered through a dedicated catalog page
+- [Features/Inventory](Inventory) — achievement badges end up in the badges inventory
+- [Architecture/Application Lifecycle](../Architecture/Application-Lifecycle) — where the quest engine is registered at boot
+- [Protocol/Packet Reference — quest](../Protocol/Packet-Reference) — complete quest / achievement ID tables

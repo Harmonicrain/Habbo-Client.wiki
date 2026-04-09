@@ -247,7 +247,7 @@ propertyDefaults.addHex(PropertyKeys.ETCHING_COLOR, 3003121663);
 ## Phase 3 Complete Summary
 
 UI Framework documentation created:
-- [Window Manager](docs/UI-Framework/Window-Manager.md) ✅
-- [Widget System](docs/UI-Framework/Widget-System.md) ✅
-- [Event Handling](docs/UI-Framework/Event-Handling.md) ✅
-- [Skinning/Theming](docs/UI-Framework/Skinning-Theming.md) ✅
+- [Window Manager](docs/UI-Framework/Window-Manager) ✅
+- [Widget System](docs/UI-Framework/Widget-System) ✅
+- [Event Handling](docs/UI-Framework/Event-Handling) ✅
+- [Skinning/Theming](docs/UI-Framework/Skinning-Theming) ✅

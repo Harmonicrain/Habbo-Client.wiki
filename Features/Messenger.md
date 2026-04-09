@@ -12,7 +12,7 @@ The messenger is the private-chat system: instant messages between friends, offl
 | `ChatEntry`         | `src/com/sulake/habbo/messenger/ChatEntry.as`                | A single rendered message (own / other / notification) |
 | `ChatQueueEntry`    | `src/com/sulake/habbo/messenger/ChatQueueEntry.as`            | A pending message waiting to be rendered in the next batch tick |
 
-Registered by `HabboMain` as `HabboMessengerCom` (component #17; see [Application Lifecycle](../Architecture/Application-Lifecycle.md)).
+Registered by `HabboMain` as `HabboMessengerCom` (component #17; see [Application Lifecycle](../Architecture/Application-Lifecycle)).
 
 ## Dependency on Friend List
 
@@ -87,7 +87,7 @@ If a recipient is offline, the server stores the message and delivers it on next
 
 ## Relevant Packets
 
-See the [Packet Reference](../Protocol/Packet-Reference.md). Messenger shares the `friendlist/` message category.
+See the [Packet Reference](../Protocol/Packet-Reference). Messenger shares the `friendlist/` message category.
 
 **Incoming (friendlist):**
 - `MessengerInitEvent` — on login: friends list, categories, chat settings
@@ -105,7 +105,7 @@ See the [Packet Reference](../Protocol/Packet-Reference.md). Messenger shares th
 
 ## Cross-references
 
-- [Features/Navigator](Navigator.md) — clicking a room invite routes through `HabboNavigator.tryVisitRoom()`
-- [Data Flows / Client-Server Communication](../Data-Flows/Client-Server-Communication.md) — the connection and dispatch layer messenger sits on
-- [Protocol/Packet Reference — friendlist](../Protocol/Packet-Reference.md) — complete list of messaging/friend packets
-- [Features/Inventory — trading](Inventory.md) — trading uses friend identity resolution too
+- [Features/Navigator](Navigator) — clicking a room invite routes through `HabboNavigator.tryVisitRoom()`
+- [Data Flows / Client-Server Communication](../Data-Flows/Client-Server-Communication) — the connection and dispatch layer messenger sits on
+- [Protocol/Packet Reference — friendlist](../Protocol/Packet-Reference) — complete list of messaging/friend packets
+- [Features/Inventory — trading](Inventory) — trading uses friend identity resolution too

@@ -71,11 +71,11 @@ Legacy navigator stores these in `NavigatorData` (`_allCategories`, `_visibleCat
 
 ## Entering a Room from the Navigator
 
-When the user clicks a room row, the navigator issues a room-forward request through the connection layer. The server responds with `RoomForwardMessageEvent` (160), which is handled by the room engine — see [Data-Flows/Room-Interactions](../Data-Flows/Room-Interactions.md) for the full enter-room sequence.
+When the user clicks a room row, the navigator issues a room-forward request through the connection layer. The server responds with `RoomForwardMessageEvent` (160), which is handled by the room engine — see [Data-Flows/Room-Interactions](../Data-Flows/Room-Interactions) for the full enter-room sequence.
 
 ## Relevant Packets
 
-See the [Packet Reference](../Protocol/Packet-Reference.md) for the complete list.
+See the [Packet Reference](../Protocol/Packet-Reference) for the complete list.
 
 **Incoming — legacy navigator:**
 - `FavouritesEvent` (151), `FavouriteChangedEvent`
@@ -109,7 +109,7 @@ See the [Packet Reference](../Protocol/Packet-Reference.md) for the complete lis
 
 ## Cross-references
 
-- [Data Flows / Room Interactions](../Data-Flows/Room-Interactions.md) — what happens after you click "enter"
-- [Features/Messenger](Messenger.md) — room invites from friends also route through the navigator's `tryVisitRoom()`
-- [Core-Systems/Room-Engine/Architecture](../Core-Systems/Room-Engine/Architecture.md) — the engine that renders the room once the navigator hands it off
-- [Protocol/Packet Reference](../Protocol/Packet-Reference.md) — `navigator/` and `newnavigator/` categories
+- [Data Flows / Room Interactions](../Data-Flows/Room-Interactions) — what happens after you click "enter"
+- [Features/Messenger](Messenger) — room invites from friends also route through the navigator's `tryVisitRoom()`
+- [Core-Systems/Room-Engine/Architecture](../Core-Systems/Room-Engine/Architecture) — the engine that renders the room once the navigator hands it off
+- [Protocol/Packet Reference](../Protocol/Packet-Reference) — `navigator/` and `newnavigator/` categories

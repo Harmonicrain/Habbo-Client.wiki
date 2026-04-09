@@ -10,7 +10,7 @@ The catalog is the in-game shop. It's the largest feature package in the client 
 | `IHabboCatalog`                | `src/com/sulake/habbo/catalog/IHabboCatalog.as`                    | Interface other components (room engine, inventory, quest) consume |
 | `HabboCatalogUtils`            | `src/com/sulake/habbo/catalog/HabboCatalogUtils.as`                | Stateless helpers: price formatting, discount math, credit/pixel splits |
 
-`HabboCatalog` is registered at boot as `HabboCatalogCom` (component #20; see [Application Lifecycle](../Architecture/Application-Lifecycle.md)).
+`HabboCatalog` is registered at boot as `HabboCatalogCom` (component #20; see [Application Lifecycle](../Architecture/Application-Lifecycle)).
 
 ## Package Layout
 
@@ -40,7 +40,7 @@ Pages are **layout-driven**. Each server-authored catalog page carries a `layout
 2. User clicks a page in the navigation tree.
 3. Client sends `GetCatalogPageComposer(pageId, offerId, catalogType)`.
 4. Server replies with a `CatalogPageMessageEvent` — parsed by `CatalogPageMessageParser` in `src/com/sulake/habbo/communication/messages/parser/catalog/`. The parser reads `layoutCode`, a localization block, a vector of `Offer` rows, and a set of layout-specific parameters.
-5. `CatalogPage` in `viewer/` inspects the `layoutCode`, loads the corresponding XML skin (see [UI-Framework/Skinning-Theming](../UI-Framework/Skinning-Theming.md)), then instantiates widgets listed via `CatalogWidgetEnum`.
+5. `CatalogPage` in `viewer/` inspects the `layoutCode`, loads the corresponding XML skin (see [UI-Framework/Skinning-Theming](../UI-Framework/Skinning-Theming)), then instantiates widgets listed via `CatalogWidgetEnum`.
 6. Widgets like `PurchaseCatalogWidget` bind to DOM nodes in the XML by name and take over click handlers.
 
 Layout codes seen in the wild include `frontpage_featured`, `default_3x3`, `club_gift`, `spaces_new`, `recycler`, `single_bundle`, `marketplace` — each maps to a distinct widget combination.
@@ -92,7 +92,7 @@ The marketplace piggybacks on the catalog page layout system via a dedicated lay
 
 ## Relevant Packets
 
-See the [Packet Reference](../Protocol/Packet-Reference.md) for every ID. Highlights:
+See the [Packet Reference](../Protocol/Packet-Reference) for every ID. Highlights:
 
 **Incoming — catalog core:**
 - `CatalogPagesListEvent` (1032) — the navigation tree
@@ -125,8 +125,8 @@ See the [Packet Reference](../Protocol/Packet-Reference.md) for every ID. Highli
 
 ## Cross-references
 
-- [Features/Inventory](Inventory.md) — purchased items are delivered here
-- [Features/Groups](Groups.md) — guild badge purchases use a dedicated catalog flow under `catalog/guilds/`
-- [Furniture System Architecture](../Core-Systems/Furniture-System/Architecture.md) — how a just-bought furni becomes a placeable room object
-- [UI-Framework/Skinning-Theming](../UI-Framework/Skinning-Theming.md) — the XML layout system catalog pages build on
-- [Protocol/Packet Reference](../Protocol/Packet-Reference.md) — complete ID list for `catalog/` and `marketplace/`
+- [Features/Inventory](Inventory) — purchased items are delivered here
+- [Features/Groups](Groups) — guild badge purchases use a dedicated catalog flow under `catalog/guilds/`
+- [Furniture System Architecture](../Core-Systems/Furniture-System/Architecture) — how a just-bought furni becomes a placeable room object
+- [UI-Framework/Skinning-Theming](../UI-Framework/Skinning-Theming) — the XML layout system catalog pages build on
+- [Protocol/Packet Reference](../Protocol/Packet-Reference) — complete ID list for `catalog/` and `marketplace/`
