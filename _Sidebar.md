@@ -53,6 +53,7 @@
 - [[Catalog]]
 - [[Navigator]]
 - [[Messenger]]
+- [[Room Creation|Room-Creation]]
 - [[Quests]]
 - [[Groups]]
 - [[Habbo Club|Habbo-Club]]
